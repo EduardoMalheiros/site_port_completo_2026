@@ -1,0 +1,113 @@
+{
+  "checkedAt": "2026-11-25",
+  "items": [
+    {
+      "publisher": "CNV · 25 NOV 2026",
+      "title": "Temporada 2026 entra na reta decisiva",
+      "summary": "Após a 15ª etapa, o CNV confirmou cinco campeões antecipados e divulgou os líderes ainda em disputa nas categorias Profissional, Amador e Aspirante.",
+      "url": "https://cnvaquejada.com.br/noticia/18/cnv-2026-conhece-seus-primeiros-campeoes-antecipados",
+      "type": "Classificação"
+    },
+    {
+      "publisher": "CNV · 25 NOV 2026",
+      "title": "Resultados oficiais da 15ª etapa",
+      "summary": "A etapa do Parque Fernando Lucena, em Caruaru, teve R$ 600 mil de premiação e campeões publicados para oito categorias.",
+      "url": "https://cnvaquejada.com.br/noticia/17/parque-fernando-lucena-celebra-grande-sucesso",
+      "type": "Resultados"
+    },
+    {
+      "publisher": "PORTAL VAQUEJADA · NOV 2026",
+      "title": "Copa Filhos das Lendas anuncia os 12 finalistas",
+      "summary": "Os animais classificados disputarão a final em 2 de dezembro, no Parque e Haras AD, em Lagarto. Finalistas não são resultados da prova final.",
+      "url": "https://www.portalvaquejada.com.br/noticia/copa-filhos-das-lendas-12-finalistas-disputam-mais-de-r-170-mil-em-premios",
+      "type": "Cavalos"
+    },
+    {
+      "publisher": "PORTAL VAQUEJADA · NOV 2026",
+      "title": "Festival Portal reúne final de 2026 e abertura da temporada 2027",
+      "summary": "Programação anunciada para 1º a 6 de dezembro no Parque AD, em Lagarto; consulte a organização para confirmar horários e alterações.",
+      "url": "https://www.portalvaquejada.com.br/noticia/festival-portal-promete-seis-dias-de-grandes-disputas-premiacoes-e-abertura-da-temporada-2027",
+      "type": "Agenda"
+    }
+  ],
+  "liveSources": [
+    {
+      "name": "Notícias CNV",
+      "publisher": "Circuito Nacional de Vaquejada",
+      "url": "https://cnvaquejada.com.br/",
+      "description": "Comunicados, resultados, calendário e rankings por categoria."
+    },
+    {
+      "name": "Ranking de vaqueiros CNV",
+      "publisher": "Circuito Nacional de Vaquejada",
+      "url": "https://cnvaquejada.com.br/ranking/vaqueiro/profissional",
+      "description": "Acesse as classificações atuais de vaqueiros; as categorias também estão ligadas na página Ranking."
+    },
+    {
+      "name": "Ranking de cavalos CNV",
+      "publisher": "Circuito Nacional de Vaquejada",
+      "url": "https://cnvaquejada.com.br/ranking/cavalo/profissional",
+      "description": "Acesse a classificação atual de cavalos e os links para as oito categorias na página Cavalos."
+    },
+    {
+      "name": "Notícias ABVAQ",
+      "publisher": "Associação Brasileira de Vaquejada",
+      "url": "https://abvaq.com.br/noticias/",
+      "description": "Comunicados, documentos, regulamentos e informações institucionais."
+    },
+    {
+      "name": "Ranking Nacional ABVAQ",
+      "publisher": "Associação Brasileira de Vaquejada",
+      "url": "https://ranking2026.abvaq.com.br/",
+      "description": "Classificação oficial da temporada, cujo acesso e disponibilidade podem variar."
+    },
+    {
+      "name": "Notícias do Portal",
+      "publisher": "Portal Vaquejada",
+      "url": "https://www.portalvaquejada.com.br/noticias",
+      "description": "Notícias de vaqueiros, cavalos, campeonatos e vaquejadas."
+    },
+    {
+      "name": "Notícias de vaqueiros",
+      "publisher": "Portal Vaquejada",
+      "url": "https://www.portalvaquejada.com.br/noticias/cat/vaqueiros",
+      "description": "Publicações do Portal filtradas por vaqueiros."
+    },
+    {
+      "name": "Notícias de cavalos",
+      "publisher": "Portal Vaquejada",
+      "url": "https://www.portalvaquejada.com.br/noticias/cat/cavalos",
+      "description": "Publicações do Portal filtradas por cavalos e genética."
+    },
+    {
+      "name": "Resultados e calendário Portal",
+      "publisher": "Portal Vaquejada",
+      "url": "https://www.portalvaquejada.com.br/vaquejadas",
+      "description": "Etapas, inscrições, classificações e resultados publicados pelo organizador."
+    },
+    {
+      "name": "Hall da Fama",
+      "publisher": "Portal Vaquejada",
+      "url": "https://halldafama.portalvaquejada.com.br/",
+      "description": "Registros históricos de vaqueiros, cavalos, equipes e criadores."
+    },
+    {
+      "name": "Transmissões do Portal",
+      "publisher": "Portal Vaquejada · YouTube",
+      "url": "https://www.youtube.com/@PortalVaquejadaOficial/live",
+      "description": "A página do canal informa se há transmissão ao vivo ou conteúdo recente."
+    },
+    {
+      "name": "Notícias sobre vaquejada",
+      "publisher": "Google Notícias",
+      "url": "https://news.google.com/search?q=vaquejada&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "description": "Busca ampla em veículos e comunicados indexados; confirme fatos e resultados na fonte primária."
+    },
+    {
+      "name": "Associação Brasileira de Criadores de Cavalo Quarto de Milha",
+      "publisher": "ABQM",
+      "url": "https://www.abqm.com.br/",
+      "description": "Referência institucional para registros, eventos e informações da raça Quarto de Milha."
+    }
+  ]
+}

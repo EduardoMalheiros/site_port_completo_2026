@@ -1,0 +1,80 @@
+{
+  "updatedAt": "2026-11-25",
+  "competition": "Circuito Nacional de Vaquejada (CNV) 2026",
+  "sourceUrl": "https://cnvaquejada.com.br/noticia/18/cnv-2026-conhece-seus-primeiros-campeoes-antecipados",
+  "note": "Atualização oficial publicada em 25/11/2026 após a 15ª etapa. Cinco categorias têm campeão antecipado; as outras três seguem em disputa. Só há pontuação publicada para Profissional, Amador e Aspirante. As páginas de ranking por cavalo existem, mas não exibiram linhas de classificação nesta consulta.",
+  "categories": [
+    {
+      "id": "profissional",
+      "name": "Profissional",
+      "vaqueiroRankingUrl": "https://cnvaquejada.com.br/ranking/vaqueiro/profissional",
+      "horseRankingUrl": "https://cnvaquejada.com.br/ranking/cavalo/profissional",
+      "leader": "Dheovane Almeida",
+      "points": 755,
+      "status": "Liderança em disputa"
+    },
+    {
+      "id": "amador",
+      "name": "Amador",
+      "vaqueiroRankingUrl": "https://cnvaquejada.com.br/ranking/vaqueiro/amador",
+      "horseRankingUrl": "https://cnvaquejada.com.br/ranking/cavalo/amador",
+      "leader": "Luiz Enrique",
+      "points": 575,
+      "status": "Liderança em disputa"
+    },
+    {
+      "id": "aspirante",
+      "name": "Aspirante",
+      "vaqueiroRankingUrl": "https://cnvaquejada.com.br/ranking/vaqueiro/aspirante",
+      "horseRankingUrl": "https://cnvaquejada.com.br/ranking/cavalo/aspirante",
+      "leader": "Erik Santos",
+      "points": 420,
+      "status": "Liderança em disputa"
+    },
+    {
+      "id": "intermediario",
+      "name": "Intermediário",
+      "vaqueiroRankingUrl": "https://cnvaquejada.com.br/ranking/vaqueiro/intermediario",
+      "horseRankingUrl": "https://cnvaquejada.com.br/ranking/cavalo/intermediario",
+      "leader": "Caio do Rato",
+      "points": null,
+      "status": "Campeão antecipado"
+    },
+    {
+      "id": "derby",
+      "name": "Derby",
+      "vaqueiroRankingUrl": "https://cnvaquejada.com.br/ranking/vaqueiro/derby",
+      "horseRankingUrl": "https://cnvaquejada.com.br/ranking/cavalo/derby",
+      "leader": "Celso Junior",
+      "points": null,
+      "status": "Campeão antecipado"
+    },
+    {
+      "id": "master",
+      "name": "Master",
+      "vaqueiroRankingUrl": "https://cnvaquejada.com.br/ranking/vaqueiro/master",
+      "horseRankingUrl": "https://cnvaquejada.com.br/ranking/cavalo/master",
+      "leader": "Ricardo Silva",
+      "points": null,
+      "status": "Campeão antecipado"
+    },
+    {
+      "id": "feminino",
+      "name": "Feminino",
+      "vaqueiroRankingUrl": "https://cnvaquejada.com.br/ranking/vaqueiro/feminino",
+      "horseRankingUrl": "https://cnvaquejada.com.br/ranking/cavalo/feminino",
+      "leader": "Jenniffer Emmanuellen",
+      "points": null,
+      "status": "Campeã antecipada"
+    },
+    {
+      "id": "jovem",
+      "name": "Jovem",
+      "vaqueiroRankingUrl": "https://cnvaquejada.com.br/ranking/vaqueiro/jovem",
+      "horseRankingUrl": "https://cnvaquejada.com.br/ranking/cavalo/jovem",
+      "leader": "Henry Bezerra",
+      "points": null,
+      "status": "Campeão antecipado"
+    }
+  ]
+}

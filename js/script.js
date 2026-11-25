@@ -144,6 +144,27 @@ async function initializeRanking() {
   }
 }
 
+const cnvCategoryUpdates = document.querySelector("#cnv-category-updates");
+const cnvCategoryStatus = document.querySelector("#cnv-category-status");
+
+async function initializeCnvCategoryUpdates() {
+  if (!cnvCategoryUpdates) return;
+  try {
+    const data = await loadJSON("data/cnv-atualizacoes.json");
+    cnvCategoryUpdates.innerHTML = data.categories.map((category) => `
+      <article class="cnv-category-card">
+        <span class="tag tag-dark">${escapeHTML(category.status)}</span>
+        <h3>${escapeHTML(category.name)}</h3>
+        <p class="cnv-category-leader">${escapeHTML(category.leader)}</p>
+        <p class="cnv-category-points">${category.points === null ? "Pontuação não publicada" : `${new Intl.NumberFormat("pt-BR").format(category.points)} pontos`}</p>
+        ${externalLink(category.vaqueiroRankingUrl, "Consultar classificação CNV", "source-link")}
+      </article>`).join("");
+    setStatus(cnvCategoryStatus, `${data.categories.length} categorias do CNV; atualização oficial de ${new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${data.updatedAt}T00:00:00Z`))}.`);
+  } catch (error) {
+    showLoadError(cnvCategoryStatus, error);
+  }
+}
+
 const competitionSeasonFilter = document.querySelector("#competition-season");
 const competitionFilter = document.querySelector("#competition-filter");
 const competitionContainer = document.querySelector("#competition-events");
@@ -249,7 +270,10 @@ const horsesStatus = document.querySelector("#horses-status");
 async function initializeHorses() {
   if (!horseProfiles) return;
   try {
-    const data = await loadJSON("data/cavalos.json");
+    const [data, cnvData] = await Promise.all([
+      loadJSON("data/cavalos.json"),
+      loadJSON("data/cnv-atualizacoes.json")
+    ]);
     horseProfiles.innerHTML = data.horses.map((horse) => `
       <article class="horse-card data-horse-card">
         <div class="data-image-placeholder" role="img" aria-label="Fotografia autorizada não localizada">
@@ -269,9 +293,60 @@ async function initializeHorses() {
           ${externalLink(horse.sourceUrl, "Consultar publicação", "profile-source")}
         </div>
       </article>`).join("");
-    setStatus(horsesStatus, `${data.horses.length} fichas com informações atribuídas às fontes citadas.`);
+    const finalists = data.currentUpdate;
+    const finalistList = document.querySelector("#horse-finalists");
+    const updateCompetition = document.querySelector("#horse-update-competition");
+    const updateSource = document.querySelector("#horse-update-source");
+    if (finalists && finalistList && updateCompetition && updateSource) {
+      updateCompetition.textContent = finalists.competition;
+      finalistList.innerHTML = finalists.finalists.map((name) => `<li>${escapeHTML(name)}</li>`).join("");
+      updateSource.innerHTML = externalLink(finalists.sourceUrl, "Ver publicação e lista original", "profile-source");
+    }
+
+    const horseCategoryLinks = document.querySelector("#horse-category-links");
+    if (horseCategoryLinks) {
+      horseCategoryLinks.innerHTML = cnvData.categories.map((category) => `
+        <article class="horse-category-link">
+          <strong>${escapeHTML(category.name)}</strong>
+          ${externalLink(category.horseRankingUrl, "Abrir ranking", "source-link")}
+        </article>`).join("");
+    }
+    setStatus(horsesStatus, `${data.horses.length} fichas documentadas e ${finalists?.finalists.length || 0} finalistas listados. Dados conferidos em ${new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${data.updatedAt}T00:00:00Z`))}.`);
   } catch (error) {
     showLoadError(horsesStatus, error);
+  }
+}
+
+const updatesList = document.querySelector("#updates-list");
+const updatesStatus = document.querySelector("#updates-status");
+const liveSourceList = document.querySelector("#live-source-list");
+const liveSourcesStatus = document.querySelector("#live-sources-status");
+
+async function initializeLiveUpdates() {
+  if (!updatesList || !liveSourceList) return;
+  try {
+    const data = await loadJSON("data/atualizacoes.json");
+    updatesList.innerHTML = data.items.map((item, index) => `
+      <article class="news-card live-update-card">
+        <span class="news-icon" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        <span class="tag tag-dark">${escapeHTML(item.publisher)}</span>
+        <h3>${escapeHTML(item.title)}</h3>
+        <p>${escapeHTML(item.summary)}</p>
+        ${externalLink(item.url, "Abrir publicação original")}
+      </article>`).join("");
+    liveSourceList.innerHTML = data.liveSources.map((source) => `
+      <article class="live-source-card">
+        <span class="tag">${escapeHTML(source.publisher)}</span>
+        <h3>${escapeHTML(source.name)}</h3>
+        <p>${escapeHTML(source.description)}</p>
+        ${externalLink(source.url, "Acessar fonte")}
+      </article>`).join("");
+    const checkedAt = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${data.checkedAt}T00:00:00Z`));
+    setStatus(updatesStatus, `${data.items.length} atualizações resumidas; consulta editorial em ${checkedAt}.`);
+    setStatus(liveSourcesStatus, `${data.liveSources.length} fontes e canais para consulta direta.`);
+  } catch (error) {
+    showLoadError(updatesStatus, error);
+    showLoadError(liveSourcesStatus, error);
   }
 }
 
@@ -299,10 +374,12 @@ async function initializeSources() {
 }
 
 initializeRanking();
+initializeCnvCategoryUpdates();
 initializeCompetitions();
 initializeChampions();
 initializeHorses();
 initializeSources();
+initializeLiveUpdates();
 
 const backToTop = document.querySelector(".back-to-top");
 

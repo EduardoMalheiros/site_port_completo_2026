@@ -1,6 +1,25 @@
 {
-  "updatedAt": "2026-11-18",
-  "editorialNote": "Os perfis registram somente informações encontradas nas fontes listadas. Raça, registro ABQM ou pedigree não mencionados pela fonte permanecem indisponíveis.",
+  "updatedAt": "2026-11-25",
+  "editorialNote": "Os perfis registram somente informações encontradas nas fontes listadas. Raça, registro ABQM ou pedigree não mencionados pela fonte permanecem indisponíveis. A atualização mais recente acrescenta finalistas da Copa Filhos das Lendas Portal 2026; finalista não significa vencedor.",
+  "currentUpdate": {
+    "title": "12 finalistas da Copa Filhos das Lendas Portal 2026",
+    "competition": "Final anunciada para 02/12/2026, no Parque e Haras AD, em Lagarto — SE.",
+    "sourceUrl": "https://www.portalvaquejada.com.br/noticia/copa-filhos-das-lendas-12-finalistas-disputam-mais-de-r-170-mil-em-premios",
+    "finalists": [
+      "Mito Cash PGM",
+      "HFJ Destinada Steel",
+      "Holland Toro Steel",
+      "Excalibur Steel",
+      "Active Steel",
+      "HFJ Friday Apollo",
+      "Tyara Jeck Steel",
+      "Best Roxo Ease PFF",
+      "Milenio Bars HVP",
+      "HFJ Fangio Fit",
+      "Nina Zorreo Steel",
+      "Genuine Spark Roxo"
+    ]
+  },
   "horses": [
     {
       "name": "Poker Moon",

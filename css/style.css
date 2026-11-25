@@ -146,9 +146,40 @@ h2 em { color: var(--brown-light); font-style: normal; }
 .competition-hero .page-hero-image { background-image: url("../img/vaquejada-derrubada.jpg"); }
 .ranking-hero .page-hero-image, .champions-hero .page-hero-image, .sources-hero .page-hero-image { background-image: url("../img/vaquejada-piaui.jpg"); }
 .horses-hero .page-hero-image { background-image: url("../img/cavalo-maniva.jpg"); }
+.live-hero .page-hero-image { background-image: url("../img/vaquejada-derrubada.jpg"); }
 .page-hero-content { position: relative; z-index: 1; padding-block: 76px; }
 .page-hero h1 { margin: 20px 0 15px; font-size: clamp(55px, 8vw, 88px); }
 .page-hero-content > p { max-width: 485px; margin: 0; }
+.live-hero-actions { display: flex; align-items: center; gap: 25px; margin-top: 25px; }
+.live-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: var(--gold); }
+.live-intro-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: center; }
+.live-intro-grid h2 { margin: 13px 0 0; }
+.live-intro-grid > div:last-child p:not(.lead) { color: var(--muted); font-size: 12px; line-height: 1.9; }
+.live-updates-grid { grid-template-columns: repeat(2, 1fr); }
+.live-update-card { min-height: 230px; }
+.live-source-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.live-source-card { min-height: 190px; padding: 23px; border: 1px solid #454038; background: #24211d; }
+.live-source-card h3 { margin: 12px 0 8px; font: 500 21px/1.2 var(--font-display); }
+.live-source-card p { min-height: 45px; margin-bottom: 12px; color: #b8b2a9; font-size: 10px; line-height: 1.7; }
+.cnv-update-section { background: var(--sand); }
+.cnv-update-section > .wrap > .muted-copy { max-width: 820px; margin-bottom: 22px; }
+.cnv-category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cnv-category-card { min-height: 215px; padding: 22px; border: 1px solid var(--line); background: var(--paper); }
+.cnv-category-card h3 { margin: 13px 0 7px; font: 500 21px var(--font-display); }
+.cnv-category-leader { margin: 0 0 4px; color: var(--brown); font-size: 13px; font-weight: 700; }
+.cnv-category-points { margin: 0 0 10px; color: var(--muted); font-size: 10px; }
+.horse-update-panel { margin-bottom: 40px; padding: 26px; border: 1px solid #454038; background: #24211d; }
+.horse-update-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.horse-update-heading h3, .horse-rankings-heading h3 { margin: 9px 0; font: 500 25px var(--font-display); }
+.horse-update-date { color: #b8b2a9; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.horse-update-copy, .horse-rankings-heading p { max-width: 780px; color: #b8b2a9; font-size: 11px; line-height: 1.75; }
+.horse-finalist-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px; margin: 18px 0; padding: 0; list-style-position: inside; }
+.horse-finalist-list li { padding: 11px 0; border-top: 1px solid #454038; color: #eee8dd; font-size: 10px; }
+.horse-rankings-heading { margin: 0 0 17px; }
+.horse-rankings-heading h3 { margin: 8px 0; }
+.horse-category-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 38px; }
+.horse-category-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px; border: 1px solid #454038; background: #24211d; }
+.horse-category-link strong { color: #eee8dd; font-size: 10px; }
 .article-layout { display: grid; grid-template-columns: 190px minmax(0, 760px); justify-content: space-between; gap: 60px; }
 .article-aside { position: sticky; top: 25px; align-self: start; display: flex; flex-direction: column; gap: 18px; padding-top: 7px; }
 .article-aside .eyebrow { margin-bottom: 4px; }
@@ -320,6 +351,11 @@ h2 em { color: var(--brown-light); font-style: normal; }
   .section-heading .text-link { margin-top: 0; }
   .heading-copy { width: 100%; max-width: 500px; }
   .feature-grid, .news-grid, .steps-grid, .profile-grid, .horse-grid, .venue-grid { grid-template-columns: 1fr; }
+  .live-updates-grid, .live-source-grid, .cnv-category-grid, .horse-category-links { grid-template-columns: 1fr; }
+  .horse-finalist-list { grid-template-columns: repeat(2, 1fr); }
+  .live-intro-grid { grid-template-columns: 1fr; gap: 24px; }
+  .live-hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .horse-update-heading { flex-direction: column; gap: 4px; }
   .feature-card, .feature-card-large { min-height: 310px; }
   .teaser-grid { gap: 35px; }
   .teaser-table { padding: 22px 18px 17px; }

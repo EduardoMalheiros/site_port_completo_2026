@@ -1,5 +1,5 @@
 {
-  "consultedAt": "2026-11-18",
+  "consultedAt": "2026-11-25",
   "sources": [
     {
       "id": "abvaq-ranking-2026",
@@ -67,6 +67,45 @@
       "usedFor": "Data, local, premiação divulgada e classificação da etapa. Cada categoria tem uma subpágina oficial própria, ligada nos resultados da etapa."
     },
     {
+      "id": "cnv-season-update-2026",
+      "name": "CNV 2026 conhece seus primeiros campeões antecipados",
+      "publisher": "Circuito Nacional de Vaquejada (CNV)",
+      "url": "https://cnvaquejada.com.br/noticia/18/cnv-2026-conhece-seus-primeiros-campeoes-antecipados",
+      "publishedAt": "25/11/2026",
+      "type": "Classificação oficial",
+      "usedFor": "Lideranças de vaqueiros nas oito categorias após a 15ª etapa; pontos publicados para Profissional, Amador e Aspirante.",
+      "limitation": "A publicação confirma títulos antecipados em cinco categorias, mas não divulga pontuação acumulada para elas. Os dados não substituem a tabela completa do CNV."
+    },
+    {
+      "id": "cnv-stage-15-news-2026",
+      "name": "Parque Fernando Lucena celebra grande sucesso",
+      "publisher": "Circuito Nacional de Vaquejada (CNV)",
+      "url": "https://cnvaquejada.com.br/noticia/17/parque-fernando-lucena-celebra-grande-sucesso",
+      "publishedAt": "25/11/2026",
+      "type": "Resultado oficial da etapa",
+      "usedFor": "Campeões da 15ª etapa de 2026 em oito categorias, realizada em Caruaru — PE."
+    },
+    {
+      "id": "cnv-horse-rankings",
+      "name": "Rankings de cavalos por categoria",
+      "publisher": "Circuito Nacional de Vaquejada (CNV)",
+      "url": "https://cnvaquejada.com.br/",
+      "publishedAt": "Página dinâmica; consultada em 25/11/2026",
+      "type": "Classificação oficial",
+      "usedFor": "Links para rankings de cavalos nas categorias Profissional, Amador, Aspirante, Derby, Intermediário, Master, Feminino e Jovem.",
+      "limitation": "As páginas de categorias foram localizadas, mas as linhas de classificação não foram exibidas na consulta. O portal não preenche posições ou pontos ausentes."
+    },
+    {
+      "id": "cnv-vaqueiro-rankings",
+      "name": "Rankings de vaqueiros por categoria",
+      "publisher": "Circuito Nacional de Vaquejada (CNV)",
+      "url": "https://cnvaquejada.com.br/ranking/vaqueiro/profissional",
+      "publishedAt": "Página dinâmica; consultada em 25/11/2026",
+      "type": "Classificação oficial",
+      "usedFor": "Links para as classificações de vaqueiros nas oito categorias exibidas pelo CNV.",
+      "limitation": "As páginas podem atualizar ou exigir disponibilidade do sistema do organizador. Os resumos deste portal são snapshots com data."
+    },
+    {
       "id": "portal-maria-luz-2026",
       "name": "Vaquejada Parque Maria da Luz — Etapa Portal 2026",
       "publisher": "Portal Vaquejada",
@@ -84,6 +123,35 @@
       "type": "Calendário oficial",
       "usedFor": "Evento, datas, local e premiação anunciada para dezembro de 2026.",
       "limitation": "Agenda futura conforme consulta de 18/11/2026; não constitui confirmação de realização ou resultado."
+    },
+    {
+      "id": "portal-lendas-final-2026",
+      "name": "Copa Filhos das Lendas: 12 finalistas disputam mais de R$ 170 mil em prêmios",
+      "publisher": "Portal Vaquejada",
+      "url": "https://www.portalvaquejada.com.br/noticia/copa-filhos-das-lendas-12-finalistas-disputam-mais-de-r-170-mil-em-premios",
+      "publishedAt": "Publicada há 2 dias na consulta de 25/11/2026",
+      "type": "Notícia esportiva",
+      "usedFor": "Identificação dos 12 cavalos classificados para a final da Copa Filhos das Lendas Portal 2026, prevista para 02/12/2026.",
+      "limitation": "A lista identifica finalistas; não informa o resultado da final nem autoriza inferir raça, registro ou pedigree."
+    },
+    {
+      "id": "portal-news",
+      "name": "Notícias — Portal Vaquejada",
+      "publisher": "Portal Vaquejada",
+      "url": "https://www.portalvaquejada.com.br/noticias",
+      "publishedAt": "Página dinâmica; consultada em 25/11/2026",
+      "type": "Notícias e atualizações",
+      "usedFor": "Acompanhamento de notícias e atualizações sobre vaqueiros, cavalos, campeonatos e vaquejadas."
+    },
+    {
+      "id": "google-news-vaquejada",
+      "name": "Busca por vaquejada — Google Notícias",
+      "publisher": "Google Notícias",
+      "url": "https://news.google.com/search?q=vaquejada&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "publishedAt": "Busca dinâmica; consultada em 25/11/2026",
+      "type": "Agregador de notícias",
+      "usedFor": "Descoberta de publicações de diferentes veículos.",
+      "limitation": "Agregador secundário; confirme resultados, datas e fatos nas fontes primárias."
     },
     {
       "id": "portal-jurubeba-hall-fama",
