@@ -169,6 +169,7 @@ const competitionSeasonFilter = document.querySelector("#competition-season");
 const competitionFilter = document.querySelector("#competition-filter");
 const competitionContainer = document.querySelector("#competition-events");
 const competitionStatus = document.querySelector("#competition-status");
+const homeCompetitionHighlight = document.querySelector("#home-competition-highlight");
 let competitionEvents = [];
 
 function renderCompetitionEvents() {
@@ -178,24 +179,35 @@ function renderCompetitionEvents() {
   const filtered = competitionEvents.filter((event) =>
     (season === "all" || String(event.season) === season)
     && (competition === "all" || event.competitionId === competition)
-  );
+  ).sort((first, second) => {
+    const firstScheduled = first.status.startsWith("Programada") ? 1 : 0;
+    const secondScheduled = second.status.startsWith("Programada") ? 1 : 0;
+    if (firstScheduled !== secondScheduled) return secondScheduled - firstScheduled;
+    const firstDate = first.date.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    const secondDate = second.date.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    const firstTime = firstDate ? new Date(`${firstDate[3]}-${firstDate[2]}-${firstDate[1]}`).getTime() : 0;
+    const secondTime = secondDate ? new Date(`${secondDate[3]}-${secondDate[2]}-${secondDate[1]}`).getTime() : 0;
+    return secondTime - firstTime;
+  });
 
   competitionContainer.innerHTML = filtered.map((event) => {
     const categories = event.categories.length
-      ? `<div class="event-results"><h4>Resultados publicados</h4>${event.categories.map((category) => `
+      ? `<div class="event-results"><h4>Destaques dos resultados</h4>${event.categories.slice(0, 3).map((category) => `
         <div class="event-result-row">
-          <strong>${escapeHTML(category.name)}</strong>
-          <span>${category.winners.map(escapeHTML).join(" · ")}${category.horses?.length ? `<small>Cavalos informados: ${category.horses.map(escapeHTML).join(" · ")}</small>` : ""}${category.note ? `<small>${escapeHTML(category.note)}</small>` : ""}${category.sourceUrl ? externalLink(category.sourceUrl, "Tabela oficial", "category-source") : ""}</span>
+          <strong>${escapeHTML(category.name)}</strong><span>${category.winners.map(escapeHTML).join(" · ")}</span>
         </div>`).join("")}</div>`
-      : '<p class="event-no-result">Resultado ainda não publicado na fonte consultada.</p>';
-    return `<article class="event-card">
+      : '<p class="event-no-result">Etapa anunciada; resultado ainda não publicado.</p>';
+    const resultSummary = event.categories.length > 3
+      ? `<p class="event-note">Exibindo 3 de ${event.categories.length} categorias. Consulte a tabela oficial para a classificação completa.</p>`
+      : "";
+    return `<article class="event-card${event.status.startsWith("Programada") ? " event-card-upcoming" : ""}">
       <div class="event-card-heading"><span class="tag">${escapeHTML(event.competitionName)}</span><span class="event-season">${escapeHTML(event.season)}</span></div>
       <h3>${escapeHTML(event.title)}</h3>
-      <p class="event-date">${escapeHTML(event.date)} <span>·</span> ${escapeHTML(event.location)}</p>
-      <div class="event-meta"><span>Premiação anunciada</span><strong>${escapeHTML(event.prize || "Não informada")}</strong></div>
+      <p class="event-date"><span>DATA</span><strong>${escapeHTML(event.date)}</strong></p>
+      <div class="event-meta"><span><small>LOCAL</small><strong>${escapeHTML(event.location)}</strong></span><span><small>PREMIAÇÃO ANUNCIADA</small><strong>${escapeHTML(event.prize || "Não informada")}</strong></span></div>
       <span class="event-status">${escapeHTML(event.status)}</span>
       ${categories}
-      ${event.resultNote ? `<p class="event-note">${escapeHTML(event.resultNote)}</p>` : ""}
+      ${resultSummary}
       ${externalLink(event.sourceUrl, "Ver página oficial", "event-source")}
     </article>`;
   }).join("");
@@ -206,7 +218,7 @@ function renderCompetitionEvents() {
 }
 
 async function initializeCompetitions() {
-  if (!competitionContainer) return;
+  if (!competitionContainer && !homeCompetitionHighlight) return;
   try {
     const data = await loadJSON("data/competicoes.json");
     competitionEvents = data.competitions.flatMap((competition) =>
@@ -218,6 +230,26 @@ async function initializeCompetitions() {
       }))
     );
 
+    if (homeCompetitionHighlight) {
+      const announced = competitionEvents.find((event) => event.status.startsWith("Programada"));
+      if (announced) {
+        homeCompetitionHighlight.innerHTML = `
+          <article class="home-event-card">
+            <div><span class="tag">PRÓXIMA PROGRAMAÇÃO · ${escapeHTML(announced.competitionName)}</span>
+              <h3>${escapeHTML(announced.title)}</h3>
+              <p class="home-event-date">${escapeHTML(announced.date)}</p>
+            </div>
+            <div class="home-event-details"><span><small>LOCAL</small><strong>${escapeHTML(announced.location)}</strong></span>
+              <span><small>PREMIAÇÃO ANUNCIADA</small><strong>${escapeHTML(announced.prize || "Não informada")}</strong></span>
+              <a class="button button-gold" href="competicoes.html">Detalhes da etapa <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>`;
+      } else {
+        homeCompetitionHighlight.innerHTML = '<p class="event-no-result">Não há uma próxima etapa programada neste recorte. Consulte o calendário oficial.</p>';
+      }
+    }
+
+    if (!competitionContainer) return;
     const seasons = [...new Set(competitionEvents.map((event) => String(event.season)))].sort((a, b) => b.localeCompare(a));
     const competitions = [...new Map(data.competitions.map((item) => [item.id, item.name])).entries()];
     if (competitionSeasonFilter) {
@@ -232,7 +264,7 @@ async function initializeCompetitions() {
     competitionFilter?.addEventListener("change", renderCompetitionEvents);
     renderCompetitionEvents();
   } catch (error) {
-    showLoadError(competitionStatus, error);
+    showLoadError(competitionStatus || homeCompetitionHighlight, error);
   }
 }
 

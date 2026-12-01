@@ -20,9 +20,9 @@ Abra `http://localhost:8000` no navegador. Não há dependências de build ou ba
 
 ## Páginas
 
-- `index.html`: apresentação, recorte do ranking, notícias e destaques.
+- `index.html`: apresentação e destaque para a próxima etapa anunciada.
 - `historia.html`: contexto histórico, transformação esportiva e legislação.
-- `competicoes.html`: calendário, resultados e filtros por temporada/competição.
+- `competicoes.html`: datas, locais, premiações anunciadas, resultados em destaque e filtros por temporada/competição.
 - `ranking.html`: captura histórica ABVAQ e atualização de lideranças do CNV por categoria.
 - `atualizacoes.html`: últimas atualizações editoriais e atalhos para fontes, notícias e transmissões.
 - `campeoes.html`: perfis de conquistas documentadas, sem ranking histórico inventado.
